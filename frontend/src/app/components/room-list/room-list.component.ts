@@ -23,22 +23,34 @@ export class RoomListComponent implements OnInit {
   ngOnInit() { this.loadRooms(); }
 
   loadRooms() {
-    this.api.getRooms().subscribe(rooms => {
-      this.rooms = rooms;
-      this.loading = false;
+    this.loading = true;
+    this.api.getRooms().subscribe({
+      next: (rooms) => {
+        this.rooms = [...rooms];
+        this.loading = false;
+      },
+      error: () => {
+        this.loading = false;
+      }
     });
   }
 
   addRoom(name: string) {
     if (!name.trim()) return;
-    this.api.createRoom(name.trim()).subscribe(() => {
-      this.newRoomName = '';
-      this.loadRooms();
+    this.api.createRoom(name.trim()).subscribe({
+      next: () => {
+        this.newRoomName = '';
+        this.loadRooms();
+      },
+      error: (err) => console.error('Failed to create room', err)
     });
   }
 
   deleteRoom(id: number) {
-    this.api.deleteRoom(id).subscribe(() => this.loadRooms());
+    this.api.deleteRoom(id).subscribe({
+      next: () => this.loadRooms(),
+      error: (err) => console.error('Failed to delete room', err)
+    });
   }
 
   onRoomUpdated() { this.loadRooms(); }
