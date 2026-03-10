@@ -1,0 +1,4 @@
+# Tell GitHub to ignore these for language stats
+backend/venv/** linguist-vendored
+frontend/node_modules/** linguist-vendored
+*.min.js linguist-vendored
